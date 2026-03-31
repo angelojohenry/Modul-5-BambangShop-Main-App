@@ -103,3 +103,24 @@ Akibatnya yaitu tight coupling antar model, kode menjadi sulit dibaca, serta sul
 -Menguji endpoint
 -Melihat response dari server secara langsung
 #### Reflection Publisher-3
+1. Di tutorial ini, variasi observer pattern yang digunakan yaitu push model.
+Pada Push Model, publisher secara aktif mengirimkan seluruh data yang dibutuhkan ke subscriber. Hal ini terlihat pada fungsi notify, di mana publisher membuat objek Notification yang berisi:
+-product_title
+-product_type
+-product_url
+-subscriber_name
+-status
+
+2. Kelebihan dari pull model:
+-Subscriber dapat mengambil data sesuai kebutuhan
+-Publisher tidak perlu mengirim semua data
+-Publisher tidak perlu tahu detail kebutuhan subscriber
+Kekurangan dari pull model:
+-Lebih kompleks, karena subscriber harus melakukan request tambahan
+-Membutuhkan extra network call
+-Menambah beban sistem karena perlu mengirim banyak request ke publisher
+
+3. Dampak tidak menggunakan multi-threading adalah:
+-Performa menurun dan proses akan lama jika ada banyak subscriber
+-Response API lebih lambat
+-User experience buruk karena delay meningkat
