@@ -85,5 +85,21 @@ Oleh karena itu, penggunaan trait tidak diperlukan dalam implementasi. Struct su
 
 3. Penggunaan Dashmap tetap diperlukan setelah menerapkan singleton pattern untuk memastikan thread safety.
 #### Reflection Publisher-2
+1. Dengan memisahkan service dan repository dari model maka:
+-Kode lebih modular karena setiap bagian memiliki tanggung jawab yang jelas
+-Lebih mudah dimaintain
+-Lebih mudah ditest
+-Scalability lebih baik
 
+2. Jika kita hanya menggunakan model, maka model akan menjadi terlalu kompleks (God Object).
+Beberapa dampaknya, yaitu:
+-Program model harus mengatur produk sekaligus subscriber
+-Subscriber model harus menangani penyimpanan, pencarian, dan notifikasi
+-Notification model harus tahu cara mengirim notifikasi dan mengakses subscriber
+Akibatnya yaitu tight coupling antar model, kode menjadi sulit dibaca, serta sulit untuk ditest.
+
+3. Postman membantu pengerjaan dengan:
+-Mengirim HTTP request dengan mudah
+-Menguji endpoint
+-Melihat response dari server secara langsung
 #### Reflection Publisher-3
