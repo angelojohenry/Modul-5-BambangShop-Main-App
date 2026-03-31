@@ -77,7 +77,13 @@ This is the place for you to write reflections:
 ### Mandatory (Publisher) Reflections
 
 #### Reflection Publisher-1
+1. Subscriber hanya berfungsi sebagai model data yang menyimpan informasi seperti url dan name. Semua subscriber diproses dengan cara yang sama, yaitu menerima notifikasi melalui url yang dimiliki.
 
+Oleh karena itu, penggunaan trait tidak diperlukan dalam implementasi. Struct sudah cukup untuk merepresentasikan subscriber.
+
+2. Penggunaan Vec tidak cukup untuk memenuhi kebutuhan sistem. Struktur data berbasis map seperti DashMap lebih tepat digunakan karena mendukung keunikan data dan lebih efisien.
+
+3. Penggunaan Dashmap tetap diperlukan setelah menerapkan singleton pattern untuk memastikan thread safety.
 #### Reflection Publisher-2
 
 #### Reflection Publisher-3
